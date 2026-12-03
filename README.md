@@ -90,3 +90,16 @@ The parser is unit-tested on a PC: `cd firmware && g++ -std=c++17 -I ESP32_BMS_B
 ## Security notes
 bcrypt passwords · JWT (12 h) · per-owner data isolation · device tokens stored hashed · login/ingest rate limits · audit log · secrets only via environment.
 The session token lives in `sessionStorage` and the WebSocket passes it in the URL query: acceptable for a LAN/dev setup; use HTTPS and consider cookie auth for production.
+
+# AEGIS-BT (VoltGuard AI)
+
+### Adaptive Electrochemical Aging Fingerprint and Counterfactual Digital Twin for Battery Prognostics
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Launch%20AEGIS--BT-00C853?style=for-the-badge)](https://aegis-bt.onrender.com/)
+
+## 🌐 Live Deployment
+
+**Access the application:** [AEGIS-BT (VoltGuard AI)](https://aegis-bt.onrender.com/)
+
+> Hosted on Render with Neon PostgreSQL.
+> The initial loading time may be longer due to free-tier server cold starts.
