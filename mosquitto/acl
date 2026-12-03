@@ -1,0 +1,6 @@
+# Backend may read everything under voltguard/
+user voltguard-backend
+topic read voltguard/#
+# Each device logs in with username = its device_id and may only publish its own topics.
+pattern write voltguard/%u/telemetry
+pattern write voltguard/%u/status

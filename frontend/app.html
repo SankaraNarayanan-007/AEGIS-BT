@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltGuard AI — Dashboard</title>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="bg"></div>
+<div class="vg">
+  <aside class="vg-side glass">
+    <div class="brand"><span class="logo">⚡</span> VoltGuard</div>
+    <nav class="vg-nav" id="nav"></nav>
+  </aside>
+  <div class="vg-main">
+    <div class="vg-top glass">
+      <div class="row"><label for="batSel" style="font-size:12px;color:var(--mute)">Battery</label><select id="batSel"></select><span id="stateBadge"></span></div>
+      <div class="row"><span id="wsBadge"></span><span id="userName" style="font-size:13px;color:var(--mute)"></span><button class="lbtn small ghost" id="logout">Sign out</button></div>
+    </div>
+    <div id="view"></div>
+  </div>
+</div>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body></html>

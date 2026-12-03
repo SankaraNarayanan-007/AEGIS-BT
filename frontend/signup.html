@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltGuard AI — Sign Up</title>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="bg"></div>
+<div class="auth-container">
+  <div class="auth-card glass">
+    <div class="brand"><span class="logo">⚡</span> VoltGuard AI</div>
+    <svg class="batt auth-bolt" viewBox="0 0 220 100" role="img" aria-label="Animated battery"><rect class="shell" x="6" y="12" width="196" height="76" rx="14"/><rect class="cap" x="204" y="38" width="10" height="24" rx="3"/><rect class="cell" style="--i:0" x="16" y="22" width="26" height="56" rx="6"/><rect class="cell" style="--i:1" x="46" y="22" width="26" height="56" rx="6"/><rect class="cell" style="--i:2" x="76" y="22" width="26" height="56" rx="6"/><rect class="cell" style="--i:3" x="106" y="22" width="26" height="56" rx="6"/><rect class="cell" style="--i:4" x="136" y="22" width="26" height="56" rx="6"/><rect class="cell" style="--i:5" x="166" y="22" width="26" height="56" rx="6"/></svg>
+    <h2>Create your account</h2>
+    <p class="subtitle">Monitor any EV battery in real time</p>
+    <div class="form-group"><label>Full name</label><input type="text" id="name" placeholder="John Doe" /></div>
+    <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="you@example.com" autocomplete="username" /></div>
+    <div class="form-group"><label>Password</label><input type="password" id="pw" placeholder="Min. 8 characters" autocomplete="new-password" /></div>
+    <div class="form-group"><label>Confirm password</label><input type="password" id="pw2" placeholder="Repeat password" autocomplete="new-password" /></div>
+    <div class="form-group"><label>Account type</label><select id="type"><option value="single">Single EV owner</option><option value="fleet">Fleet owner / manager</option></select></div>
+    <div id="err" class="error-msg"></div>
+    <button class="btn-primary" id="go">Create account</button>
+    <p class="switch-link">Already registered? <a href="login.html">Sign in</a></p>
+  </div>
+</div>
+<script src="common.js"></script>
+<script>
+  async function signup() {
+    const err = document.getElementById('err'); err.innerText = '';
+    const v = id => document.getElementById(id).value;
+    if (!v('name').trim() || !v('email').trim() || !v('pw')) { err.innerText = 'Please fill in all fields.'; return; }
+    if (v('pw').length < 8) { err.innerText = 'Password must be at least 8 characters.'; return; }
+    if (v('pw') !== v('pw2')) { err.innerText = 'Passwords do not match.'; return; }
+    try {
+      const r = await api('/auth/register', { method: 'POST', body: { name: v('name').trim(), email: v('email').trim(), password: v('pw'), account_type: v('type') } });
+      setSession(r.token, r.user); location.href = 'app.html';
+    } catch (e) { err.innerText = e.message; }
+  }
+  document.getElementById('go').onclick = signup;
+</script>
+</body></html>

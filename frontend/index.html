@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltGuard AI — Battery monitoring for any EV</title>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="bg"></div>
+<main class="landing">
+  <header class="landing-nav"><div class="brand"><span class="logo">⚡</span> VoltGuard AI</div>
+    <div><a class="lbtn ghost" href="login.html">Sign in</a> <a class="lbtn" href="signup.html">Create account</a></div></header>
+  <section class="hero glass reveal">
+    <div>
+      <h1>Know exactly what your <em>battery</em> is doing. Right now.</h1>
+      <p>VoltGuard connects to the battery management system you already have, shows live voltage, current, temperature and charge, keeps the history,
+         and checks every reading against limits for <strong>your</strong> chemistry and pack size.</p>
+      <a class="lbtn" href="signup.html">Get started</a> <a class="lbtn ghost" href="login.html">I have an account</a>
+      <div class="chem-strip"><span class="pill ok">NMC</span><span class="pill ok">NCA</span><span class="pill ok">LFP</span><span class="pill ok">LTO</span><span class="pill ok">Lead-acid</span><span class="pill ok">NiMH</span><span class="pill ok">Sodium-ion</span><span class="pill info">Custom</span></div>
+    </div>
+    <div class="hero-art"><svg class="batt " viewBox="0 0 220 100" role="img" aria-label="Animated battery"><rect class="shell" x="6" y="12" width="196" height="76" rx="14"/><rect class="cap" x="204" y="38" width="10" height="24" rx="3"/><rect class="cell" style="--i:0" x="16" y="22" width="26" height="56" rx="6"/><rect class="cell" style="--i:1" x="46" y="22" width="26" height="56" rx="6"/><rect class="cell" style="--i:2" x="76" y="22" width="26" height="56" rx="6"/><rect class="cell" style="--i:3" x="106" y="22" width="26" height="56" rx="6"/><rect class="cell" style="--i:4" x="136" y="22" width="26" height="56" rx="6"/><rect class="cell" style="--i:5" x="166" y="22" width="26" height="56" rx="6"/></svg></div>
+  </section>
+  <section class="grid3">
+    <div class="glass card reveal" style="animation-delay:.1s"><h3>Any chemistry</h3><p>Built-in profiles plus custom ones with your cell’s own limits. Unsure? Leave it blank and VoltGuard falls back to conservative generic monitoring.</p></div>
+    <div class="glass card reveal" style="animation-delay:.2s"><h3>Any pack size</h3><p>Enter series cells and nominal capacity. Voltage is judged <em>per cell</em> and C-rate comes from your pack’s own capacity.</p></div>
+    <div class="glass card reveal" style="animation-delay:.3s"><h3>Any BMS</h3><p>The ESP32 + JBD bridge works out of the box. Other BMS or gateways publish JSON over MQTT or HTTPS using a documented schema.</p></div>
+  </section>
+  <section class="glass card reveal" style="animation-delay:.4s">
+    <h3>How it works</h3>
+    <p class="flow-line">Battery &amp; BMS → gateway (BLE / CAN / UART) → MQTT or HTTPS → backend (validate · store · analyse) → this website, live</p>
+    <p style="margin-top:12px">Every number is labelled: <span class="pill ok">MEASURED</span> <span class="pill warn">CALCULATED</span> <span class="pill info">ESTIMATED</span> <span class="pill purple">SIMULATED</span>.
+       Old readings turn <span class="pill warn">STALE</span> or <span class="pill bad">OFFLINE</span>, never pretending to be live.</p>
+  </section>
+</main>
+</body></html>
